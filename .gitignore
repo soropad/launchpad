@@ -11,3 +11,6 @@ __pycache__/
 
 # Issue-planning notes; kept locally, the issues themselves live on GitHub
 /wave*.md
+
+# Local issue-filing tool; kept on disk, not in the repo.
+/scripts/create_wave_issues.py
