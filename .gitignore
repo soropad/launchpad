@@ -5,3 +5,9 @@ issue.md
 pr.md
 *.stackdump
 *.tsbuildinfo
+
+# Python bytecode
+__pycache__/
+
+# Issue-planning notes; kept locally, the issues themselves live on GitHub
+/wave*.md
