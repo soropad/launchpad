@@ -239,7 +239,7 @@ async function getAllowance(
 Both forms and functions need to implement actual signing:
 
 ```typescript
-// Example pattern (fill in with actual Freighter signing):
+// Example pattern (fill in with actual Varial signing):
 const onSubmit = async () => {
   // 1. Build transaction with contract.call() for the method
   const tx = new TransactionBuilder(account, {
@@ -250,7 +250,7 @@ const onSubmit = async () => {
     .setTimeout(30)
     .build();
 
-  // 2. Get signature from Freighter
+  // 2. Get signature from Varial
   const signedTx = await wallet.signTransaction(tx);
 
   // 3. Submit to network
@@ -314,7 +314,7 @@ User Input (Form)
         ↓
   Build Transaction
         ↓
-  Sign with Freighter
+  Sign with Varial
         ↓
   Submit to RPC
         ↓

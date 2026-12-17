@@ -12,7 +12,7 @@ The Revoke button feature allows administrators to revoke vesting schedules, rec
 
 - The revoke function in the smart contract uses `require_auth()` to verify the caller is the admin
 - Frontend checks wallet connection before allowing revoke action
-- Transaction signing happens exclusively through Freighter wallet (no private keys in frontend)
+- Transaction signing happens exclusively through Varial wallet (no private keys in frontend)
 
 **Protection Against:**
 
@@ -57,9 +57,9 @@ fn _require_admin(env: &Env) {
 
 **Implementation:**
 
-- All transaction signing happens in Freighter wallet extension
+- All transaction signing happens in Varial wallet extension
 - Private keys never touch the frontend application
-- XDR is built client-side and sent to Freighter for signing
+- XDR is built client-side and sent to Varial for signing
 - Network passphrase validation ensures correct network
 
 **Protection Against:**
@@ -162,7 +162,7 @@ env.storage().persistent().set(&key, &schedule);
 
 - [x] Admin authentication enforced at contract level
 - [x] Confirmation dialog for destructive actions
-- [x] Transaction signing via secure wallet (Freighter)
+- [x] Transaction signing via secure wallet (Varial)
 - [x] Input validation on all user inputs
 - [x] Reentrancy protection in smart contract
 - [x] Comprehensive error handling

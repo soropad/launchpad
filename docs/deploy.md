@@ -20,16 +20,29 @@ stellar keys generate my-identity --network testnet --fund   # testnet only
 
 ## 1. Bootstrap the network
 
-Builds the contracts, uploads all four wasms, deploys the factory, points it at
-the token wasm, and rewrites `contracts/wasm-manifest.json`.
+Builds the contracts, uploads all five wasms, deploys and initialises the
+factory and its metadata registry, proposes the token wasm, and rewrites
+`contracts/wasm-manifest.json` (plus the copy the frontend bundles at
+`frontend/lib/wasm-manifest.json`; CI checks the two match).
 
 ```bash
 node scripts/bootstrap-network.mjs --network testnet --source my-identity
 ```
 
-Idempotent: re-uploading a wasm the network already has returns the same hash.
-To refresh an existing factory's token wasm instead of deploying a second
-factory, pass `--factory C...`.
+The factory will not accept a token wasm, not even its first one, until
+4,320 ledgers (about 6 hours) after it was proposed. So bootstrap runs in two
+passes. The first prints the ledger at which the proposal becomes acceptable
+and the command to run then. The second, run with `--factory C...`, accepts it:
+
+```bash
+node scripts/bootstrap-network.mjs --network testnet --source my-identity \
+  --factory C... --skip-build
+```
+
+Until the second pass, `deploy_token` fails. Every step is idempotent:
+re-uploading a wasm the network already has returns the same hash, and a
+re-run skips whatever is already done. Pass `--factory` in the same way to
+move an existing factory to a new token wasm instead of deploying a second one.
 
 The script refuses to record a hash the network did not return, so the manifest
 can never vouch for a binary that was not actually uploaded.
@@ -100,25 +113,26 @@ and only reproducible on the pinned toolchain.
 
 Contract deployments are immutable and the factory keeps an append-only index,
 so there is nothing to un-deploy. To stop new launches using a bad token wasm,
-call `set_token_wasm_hash` with the previous hash — already-launched tokens are
-unaffected. To move existing tokens onto new logic, each token's admin calls
+call `propose_token_wasm_hash` with the previous hash and, after the same
+delay, `accept_token_wasm_hash` (`cancel_token_wasm_proposal` withdraws a
+pending proposal). Already-launched tokens are unaffected. To move existing tokens onto new logic, each token's admin calls
 `upgrade` on their own contract.
 
 ## Current testnet deployment
 
-Deployed from this repo on the pinned toolchain and exercised end to end —
-launch, mint, transfer, burn, approve, partial `transfer_from`, revoke, vesting
-schedule creation and release.
+Redeployed on 2026-12-17 from this repo on the pinned toolchain. The previous
+factory (`CAMMOVC7…PB2D`) predates the current `TokenConfig` and cannot launch
+tokens from the current frontend.
 
 | | |
 |---|---|
-| Factory | `CAMMOVC7NOIQYRLHBPALGOXEODTWDW4NFEKHFWI77NSIRC47BFRWPB2D` |
-| Token wasm | `34257ec9ed4ee7b8d853870482e3983c79297d710fc16ade90f8c12f9381d79b` |
-| Vesting wasm | `cbaa3e10b8b0ad090c2279734e26df352f10e66da676c985f024fdbaf7d50bb7` |
-| Factory wasm | `6a844bebd74531d94d270bd834b755feb53916ca0a593f47be5fa2b576ad9c4b` |
-| Airdrop wasm | `126cf8e1a2ffe99c4a1cd996fd02b823f5c833d58705bd573e508ac5ce79ef07` |
-| Example token | `CA33XOS7YTKLFPFETDPRT4TNJUZMR67MMIE6BTU2LD667TZU6DNQDNTR` (SoroPad Demo / SPD) |
-| Example vesting | `CDPK7T24CK2AQFVPSHH6S2DRKJ4L7GMRB75ST2F6DYHPGMC7LN5XF42K` |
+| Factory | `CCCYRX3DKCBS6MTSYD6AB6RVPPCLH5QHNOQBUDA7W5PEFBJ4ZXPDKJQ3` |
+| Metadata registry | `CB5ZTKPXH4C4WICVRFDRRVRO7TZSBAJ7ZCEAXZ5WN5XXUCEVCN2NCJC6` |
+| Token wasm | `ac3360a0b4be58a0729f6aecdf9c413c625ffb89f39df4aa185e0b9f8d2c4ac7` |
+| Vesting wasm | `307ef4000b6309a9acf87fa376ea9005fd063ae4c656351bf283d936b421a767` |
+| Factory wasm | `1aad60736057c5a907598c029ee34868e75a559069aa6585afd6e03d1615af32` |
+| Airdrop wasm | `443942d5c3382e7db2b9982730eba35c68fa761ed175202815f7ef55589ba230` |
+| Metadata registry wasm | `83cec4e0d078bfdfd339c8bedd7067c27e5830bd6a664c5dacaa737dd18bc979` |
 
 ## Verifying a deployment
 

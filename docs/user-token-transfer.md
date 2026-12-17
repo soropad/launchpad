@@ -53,7 +53,7 @@ The transfer panel intelligently shows or hides based on user state:
 3. User clicks "Transfer Tokens"
 4. Transaction is built with proper Soroban contract call
 5. Transaction is simulated to calculate fees
-6. User signs transaction via Freighter wallet
+6. User signs transaction via Varial wallet
 7. Transaction is submitted to the network
 8. System polls for transaction confirmation
 9. Success message displayed with transaction hash link
@@ -155,7 +155,7 @@ const rawAmount =
 
 ### 2. Wallet Signing
 
-- All transactions signed via Freighter wallet
+- All transactions signed via Varial wallet
 - No private keys handled in frontend
 - User must explicitly approve each transaction
 
@@ -307,5 +307,5 @@ Potential improvements for future versions:
 
 - **Stellar SDK**: Transaction building and signing
 - **Soroban RPC**: Contract simulation and submission
-- **Freighter Wallet**: Transaction signing
+- **Varial Wallet**: Transaction signing
 - **Stellar Expert**: Transaction explorer links
