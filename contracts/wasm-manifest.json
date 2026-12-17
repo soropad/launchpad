@@ -54,6 +54,13 @@
       "rust_version": "1.98.1",
       "target": "wasm32v1-none",
       "profile": "release"
+    },
+    "deployments": {
+      "testnet": {
+        "address": "CCCYRX3DKCBS6MTSYD6AB6RVPPCLH5QHNOQBUDA7W5PEFBJ4ZXPDKJQ3",
+        "wasm_hash": "1aad60736057c5a907598c029ee34868e75a559069aa6585afd6e03d1615af32",
+        "metadata_registry": "CB5ZTKPXH4C4WICVRFDRRVRO7TZSBAJ7ZCEAXZ5WN5XXUCEVCN2NCJC6"
+      }
     }
   },
   "airdrop": {

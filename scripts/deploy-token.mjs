@@ -39,6 +39,10 @@ Flags:
   --compliance-node  Compliance contract address                   [optional]
   --auth-required    Holders must be authorized before receiving   [optional]
   --auth-revocable   Admin may revoke holder authorization         [optional]
+  --fee-bps          Immutable transfer fee, basis points (0-1000) [optional, default 0]
+  --fee-recipient    Address that receives the fee (default: admin)[optional]
+  --contract-uri     https:// or ipfs:// metadata document URI     [optional]
+  --metadata         Metadata JSON committed to the registry       [optional]
 `.trim();
 
 function parseArgs(argv) {
@@ -132,6 +136,20 @@ function main() {
     process.exit(1);
   }
 
+  // The fee is fixed at deploy time and can never be changed (issue #497),
+  // so validate it here rather than discover a revert after signing.
+  const feeBps = Number(args["fee-bps"] ?? 0);
+  if (!Number.isInteger(feeBps) || feeBps < 0 || feeBps > 1000) {
+    console.error("Error: --fee-bps must be an integer between 0 and 1000 (10%).");
+    process.exit(1);
+  }
+  const contractUri = typeof args["contract-uri"] === "string" ? args["contract-uri"] : null;
+  if (contractUri && !/^(https|ipfs):\/\//.test(contractUri)) {
+    console.error("Error: --contract-uri must start with https:// or ipfs://.");
+    process.exit(1);
+  }
+  const metadata = typeof args.metadata === "string" ? args.metadata : null;
+
   const deployer = execFileSync("stellar", ["keys", "address", source],
                                 { cwd: ROOT, encoding: "utf-8" }).trim();
   const admin = typeof args.admin === "string" ? args.admin : deployer;
@@ -146,6 +164,10 @@ function main() {
     max_supply: maxSupply === null ? null : maxSupply.toString(),
     name,
     symbol,
+    metadata,
+    contract_uri: contractUri,
+    fee_bps: feeBps,
+    fee_recipient: typeof args["fee-recipient"] === "string" ? args["fee-recipient"] : admin,
   };
 
   console.log(`\nLaunching ${name} (${symbol}) on ${network} via factory ${factory}\n`);
@@ -166,7 +188,8 @@ Token:     ${name} (${symbol})
 Decimals:  ${decimals}
 Supply:    ${args.supply} (${initialSupply} base units)${maxSupply === null ? "" : `
 Max:       ${args["max-supply"]} (${maxSupply} base units)`}
-Admin:     ${admin}
+Admin:     ${admin}${feeBps ? `
+Fee:       ${feeBps} bps → ${config.fee_recipient}` : ""}
 
 Explorer:  https://stellar.expert/explorer/${network}/contract/${contractId}
 Dashboard: /dashboard/${contractId}
