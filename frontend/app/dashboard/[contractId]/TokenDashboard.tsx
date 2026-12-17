@@ -1,5 +1,6 @@
 "use client";
 
+import type { TokenMetadata } from "@/app/deploy/utils/metadata";
 import { useEffect, useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { AlertTriangle, Download } from "lucide-react";
@@ -38,11 +39,11 @@ import { useFrozenAccounts } from "./hooks/useFrozenAccounts";
 // Helper function to read metadata from off-chain storage (issue #451)
 // This is the browser-local storage path - the on-chain registry (issue #204)
 // is the intended long-term destination for metadata.
-function getStoredMetadata(contractId: string) {
+function getStoredMetadata(contractId: string): TokenMetadata | null {
   try {
     const key = `soropad:metadata:${contractId}`;
     const stored = localStorage.getItem(key);
-    return stored ? JSON.parse(stored) : null;
+    return stored ? (JSON.parse(stored) as TokenMetadata) : null;
   } catch {
     return null;
   }
@@ -61,7 +62,7 @@ export default function TokenDashboard({ contractId }: { contractId: string }) {
   const [walletState, setWalletState] = useState<WalletTokenState | null>(
     null,
   );
-  const [storedMetadata, setStoredMetadata] = useState<any>(null);
+  const [storedMetadata, setStoredMetadata] = useState<TokenMetadata | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { publicKey, connected } = useWallet();

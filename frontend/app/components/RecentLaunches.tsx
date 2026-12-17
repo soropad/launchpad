@@ -104,8 +104,8 @@ export function RecentLaunches() {
 
       {!loading && !error && tokens.length === 0 && (
         <EmptyState
-          title="No recent launches available"
-          description="Recent token launches require an indexer to be configured. You can still deploy and manage tokens using the dashboard."
+          title="No launches yet"
+          description="Tokens launched through the SoroPad factory on this network appear here. Be the first."
           actionLabel="Deploy a Token"
           actionHref="/deploy"
         />

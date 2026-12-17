@@ -1,6 +1,6 @@
 # Contributing to Soroban Token Launchpad
 
-Thanks for your interest! This project is open to contributors via the [Stellar Wave Program on Drips](https://www.drips.network/wave).
+Thanks for your interest! Issues, fixes and reviews are all welcome.
 
 ---
 

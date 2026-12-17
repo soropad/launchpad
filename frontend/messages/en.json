@@ -329,7 +329,7 @@
   "claim": {
     "title": "Claim Vesting",
     "description": "Enter your vesting contract address to view your schedule and release unlocked tokens.",
-    "walletGate": "Connect your Freighter wallet to view your vesting schedules.",
+    "walletGate": "Connect your Varial wallet to view your vesting schedules.",
     "connectWallet": "Connect Wallet",
     "contractIdLabel": "Vesting Contract ID",
     "contractIdPlaceholder": "CABC…XYZ (56 characters)",
@@ -537,7 +537,7 @@
   "myAccount": {
     "title": "My Account",
     "connectTitle": "Connect Your Wallet",
-    "connectDescription": "Connect your Freighter wallet to view your personal token balances, vesting schedules, and transaction history.",
+    "connectDescription": "Connect your Varial wallet to view your personal token balances, vesting schedules, and transaction history.",
     "connectWallet": "Connect Wallet",
     "copyWalletAria": "Copy wallet address",
     "tokenBalances": "Token Balances",

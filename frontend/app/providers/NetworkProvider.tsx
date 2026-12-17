@@ -13,6 +13,7 @@ import {
   type NetworkConfig,
   type NetworkType,
   NETWORKS,
+  isNetworkEnabled,
 } from "../../types/network";
 
 interface NetworkContextValue {
@@ -44,7 +45,7 @@ export function NetworkProvider({ children }: { children: ReactNode }) {
   // external store rather than a cascading render defect.
   useEffect(() => {
     const saved = localStorage.getItem("soropad:network") as NetworkType | null;
-    if (saved === "testnet" || saved === "mainnet") {
+    if ((saved === "testnet" || saved === "mainnet") && isNetworkEnabled(saved)) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- external-store seed (localStorage), post-hydration only
       setNetworkState(saved);
     }

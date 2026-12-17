@@ -39,7 +39,7 @@ export async function GET(request: Request) {
 
   try {
     const config = NETWORKS[network];
-    const factoryAddress = process.env.NEXT_PUBLIC_FACTORY_ADDRESS ?? "";
+    const factoryAddress = config.factoryAddress ?? "";
     const result = await fetchRecentTokens(config, factoryAddress, { cursor, limit });
 
     cache.set(cacheKey, {

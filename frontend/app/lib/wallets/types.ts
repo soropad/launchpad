@@ -17,7 +17,7 @@ export interface WalletAdapter {
 }
 
 export enum WalletType {
-  FREIGHTER = "freighter",
+  VARIAL = "varial",
   ALBEDO = "albedo",
   LOBSTR = "lobstr",
 }

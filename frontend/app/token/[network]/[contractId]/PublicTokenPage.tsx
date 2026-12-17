@@ -1,5 +1,6 @@
 "use client";
 
+import type { TokenMetadata } from "@/app/deploy/utils/metadata";
 import { useEffect, useState, useMemo, useCallback } from "react";
 import {
   Copy,
@@ -31,11 +32,11 @@ import InvalidTokenContract from "../../../components/InvalidTokenContract";
 // Helper function to read metadata from off-chain storage (issue #451)
 // This is the browser-local storage path - the on-chain registry (issue #204)
 // is the intended long-term destination for metadata.
-function getStoredMetadata(contractId: string) {
+function getStoredMetadata(contractId: string): TokenMetadata | null {
   try {
     const key = `soropad:metadata:${contractId}`;
     const stored = localStorage.getItem(key);
-    return stored ? JSON.parse(stored) : null;
+    return stored ? (JSON.parse(stored) as TokenMetadata) : null;
   } catch {
     return null;
   }
@@ -367,7 +368,7 @@ export default function PublicTokenPage({
   const [tokenInfo, setTokenInfo] = useState<TokenInfo | null>(null);
   const [holders, setHolders] = useState<TokenHolder[]>([]);
   const [walletState, setWalletState] = useState<WalletTokenState | null>(null);
-  const [storedMetadata, setStoredMetadata] = useState<any>(null);
+  const [storedMetadata, setStoredMetadata] = useState<TokenMetadata | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isValidToken, setIsValidToken] = useState<boolean | null>(null);

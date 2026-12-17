@@ -241,6 +241,18 @@ jobs:
             exit 1
           fi
 
+      - name: Frontend wasm manifest matches contracts/wasm-manifest.json
+        # The API route bundles frontend/lib/wasm-manifest.json so it exists
+        # on hosts that deploy frontend/ alone. bootstrap-network.mjs writes
+        # both; a hand edit to only one would make verifyFactory check the
+        # wrong hashes.
+        run: |
+          if ! cmp -s lib/wasm-manifest.json ../contracts/wasm-manifest.json; then
+            echo "ERROR: frontend/lib/wasm-manifest.json differs from contracts/wasm-manifest.json."
+            echo "Run: cp contracts/wasm-manifest.json frontend/lib/wasm-manifest.json"
+            exit 1
+          fi
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:

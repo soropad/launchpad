@@ -459,7 +459,7 @@ function TransactionError({ error }: { error: string }) {
    - Submit button enabled
    - Green success message shown
 6. **User clicks submit**
-   - Transaction sent to Freighter
+   - Transaction sent to Varial
    - User signs in wallet extension
    - Transaction broadcast to network
 7. **On success:**

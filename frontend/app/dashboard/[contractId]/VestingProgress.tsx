@@ -113,7 +113,7 @@ function VestingDisplay({
    * Security considerations:
    * - Admin-only: Only the connected wallet matching the admin can revoke
    * - Confirmation required: User must explicitly confirm the irreversible action
-   * - Transaction signing: All signing happens via Freighter wallet (no private keys in frontend)
+   * - Transaction signing: All signing happens via the connected wallet (no private keys in frontend)
    * - Error handling: Comprehensive error messages for all failure scenarios
    */
   const handleRevoke = useCallback(async () => {
@@ -134,7 +134,7 @@ function VestingDisplay({
         networkConfig,
       );
 
-      // Sign with Freighter
+      // Sign with the connected wallet
       const signedXdr = await signTransaction(xdr, {
         networkPassphrase: process.env.NEXT_PUBLIC_NETWORK_PASSPHRASE,
       });

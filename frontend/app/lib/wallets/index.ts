@@ -3,7 +3,7 @@
  */
 
 import type { WalletAdapter } from "./types";
-import { freighterAdapter } from "./freighter";
+import { varialAdapter } from "./varial";
 import { albedoAdapter } from "./albedo";
 import { lobstrAdapter } from "./lobstr";
 
@@ -13,7 +13,7 @@ export * from "./types";
  * All available wallet adapters
  */
 export const walletAdapters: WalletAdapter[] = [
-  freighterAdapter,
+  varialAdapter,
   albedoAdapter,
   lobstrAdapter,
 ];
@@ -22,7 +22,10 @@ export const walletAdapters: WalletAdapter[] = [
  * Get a wallet adapter by ID
  */
 export function getWalletAdapter(id: string): WalletAdapter | undefined {
-  return walletAdapters.find((adapter) => adapter.id === id);
+  // Freighter was renamed Varial (2026-10-29); sessions saved under the old
+  // ID belong to the same extension.
+  const resolved = id === "freighter" ? "varial" : id;
+  return walletAdapters.find((adapter) => adapter.id === resolved);
 }
 
 /**
