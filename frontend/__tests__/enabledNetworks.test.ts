@@ -14,7 +14,7 @@ function load(env: Partial<Record<(typeof ENV_KEYS)[number], string>>) {
   Object.assign(process.env, env);
   let mod!: typeof import("@/types/network");
   jest.isolateModules(() => {
-    mod = require("@/types/network");
+    mod = jest.requireActual<typeof import("@/types/network")>("@/types/network");
   });
   return mod;
 }
@@ -30,6 +30,19 @@ it("offers only testnet when no mainnet factory is set", () => {
   const n = load({ NEXT_PUBLIC_FACTORY_ADDRESS_TESTNET: "CTEST" });
   expect(n.ENABLED_NETWORKS).toEqual(["testnet"]);
   expect(n.isNetworkEnabled("mainnet")).toBe(false);
+});
+
+it("offers testnet from the manifest when no variable is set", () => {
+  const n = load({});
+  expect(n.ENABLED_NETWORKS).toEqual(["testnet"]);
+  expect(n.NETWORKS.testnet.factoryAddress).toMatch(/^C[A-Z2-7]{55}$/);
+});
+
+it("never enables mainnet from the generic fallback variable", () => {
+  const n = load({ NEXT_PUBLIC_FACTORY_ADDRESS: "CGENERIC" });
+  expect(n.ENABLED_NETWORKS).toEqual(["testnet"]);
+  expect(n.NETWORKS.testnet.factoryAddress).toBe("CGENERIC");
+  expect(n.NETWORKS.mainnet.factoryAddress).toBeUndefined();
 });
 
 it("treats an empty mainnet variable as unset", () => {

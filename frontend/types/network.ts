@@ -1,4 +1,11 @@
 import * as StellarSdk from "@stellar/stellar-sdk";
+import manifest from "@/lib/wasm-manifest.json";
+
+type Deployments = Partial<Record<"testnet" | "mainnet", { address?: string }>>;
+const deployed = (manifest.factory as { deployments?: Deployments }).deployments ?? {};
+
+/** First non-empty value: an empty env variable counts as unset. */
+const pick = (...vals: (string | undefined)[]) => vals.find((v) => v) || undefined;
 
 export type NetworkType = "testnet" | "mainnet";
 
@@ -11,8 +18,10 @@ export interface NetworkConfig {
    * Address of the token factory deployed on this network.
    *
    * Every token launch goes through the factory's atomic `deploy_token`, so a
-   * network without one cannot launch tokens. Set the per-network variable;
-   * `NEXT_PUBLIC_FACTORY_ADDRESS` is a single-network convenience fallback.
+   * network without one cannot launch tokens. The per-network variable wins;
+   * otherwise the address recorded in lib/wasm-manifest.json is used.
+   * `NEXT_PUBLIC_FACTORY_ADDRESS` is a testnet-only fallback: it never enables
+   * mainnet, so a testnet factory cannot end up behind the mainnet switch.
    */
   factoryAddress?: string;
 }
@@ -33,9 +42,11 @@ export const NETWORKS: Record<NetworkType, NetworkConfig> = {
       process.env.NEXT_PUBLIC_SOROBAN_RPC_URL ??
       "https://soroban-testnet.stellar.org",
     passphrase: StellarSdk.Networks.TESTNET,
-    factoryAddress:
-      process.env.NEXT_PUBLIC_FACTORY_ADDRESS_TESTNET ??
+    factoryAddress: pick(
+      process.env.NEXT_PUBLIC_FACTORY_ADDRESS_TESTNET,
       process.env.NEXT_PUBLIC_FACTORY_ADDRESS,
+      deployed.testnet?.address,
+    ),
   },
   mainnet: {
     network: "mainnet",
@@ -48,9 +59,10 @@ export const NETWORKS: Record<NetworkType, NetworkConfig> = {
       process.env.NEXT_PUBLIC_MAINNET_RPC_URL ??
       "https://mainnet.sorobanrpc.com",
     passphrase: StellarSdk.Networks.PUBLIC,
-    factoryAddress:
-      process.env.NEXT_PUBLIC_FACTORY_ADDRESS_MAINNET ??
-      process.env.NEXT_PUBLIC_FACTORY_ADDRESS,
+    factoryAddress: pick(
+      process.env.NEXT_PUBLIC_FACTORY_ADDRESS_MAINNET,
+      deployed.mainnet?.address,
+    ),
   },
 };
 
