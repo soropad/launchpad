@@ -92,7 +92,7 @@ export default function PersonalDashboard() {
 
   const loadTrackedTokens = useCallback(async () => {
     if (publicKey) {
-      const factoryAddress = process.env.NEXT_PUBLIC_FACTORY_ADDRESS ?? "";
+      const factoryAddress = networkConfig.factoryAddress ?? "";
       const deployments = await fetchWalletDeployments(publicKey, networkConfig, factoryAddress);
       setTrackedTokens(deployments);
     }

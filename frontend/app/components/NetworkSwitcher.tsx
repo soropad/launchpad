@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { useNetwork } from "../providers/NetworkProvider";
 import { useTranslations } from "next-intl";
+import { ENABLED_NETWORKS } from "@/types/network";
 
 /**
  * Network selector.
@@ -23,10 +24,10 @@ export function NetworkSwitcher() {
   }
 
   const isMainnet = networkConfig.network === "mainnet";
-  const networks = [
-    { id: "testnet" as const, label: "Testnet" },
-    { id: "mainnet" as const, label: "Mainnet" },
-  ];
+  const networks = ENABLED_NETWORKS.map((id) => ({
+    id,
+    label: id === "mainnet" ? "Mainnet" : "Testnet",
+  }));
 
   return (
     <div className="relative">

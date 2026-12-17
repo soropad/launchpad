@@ -15,12 +15,12 @@ export default async function ExplorePage({
 }) {
   const { network: requested } = await searchParams;
   const network: NetworkType = requested === "mainnet" ? "mainnet" : "testnet";
-  const factoryAddress = process.env.NEXT_PUBLIC_FACTORY_ADDRESS;
+  const factoryAddress = NETWORKS[network].factoryAddress;
 
   let tokens: ExploreToken[] = [];
   let error: string | null = null;
   if (!factoryAddress) {
-    error = "Factory contract not configured (NEXT_PUBLIC_FACTORY_ADDRESS).";
+    error = `No token factory is configured for ${network} (NEXT_PUBLIC_FACTORY_ADDRESS_${network.toUpperCase()}).`;
   } else {
     try {
       tokens = await fetchRegistryTokens(NETWORKS[network], factoryAddress);

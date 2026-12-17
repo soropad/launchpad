@@ -47,7 +47,7 @@ export const StepReview = ({ control, estimatedFee, feeEstimationLoading, feeEst
     const formData = useWatch({ control });
     const { publicKey, connect } = useWallet();
     const { networkConfig } = useNetwork();
-    const factoryAddress = process.env.NEXT_PUBLIC_FACTORY_ADDRESS ?? "";
+    const factoryAddress = networkConfig.factoryAddress ?? "";
     const useLegacy = process.env.NEXT_PUBLIC_USE_LEGACY_DEPLOY === "true";
     const adminModeLabel =
         formData.adminMode === "wallet"

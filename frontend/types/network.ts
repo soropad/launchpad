@@ -53,3 +53,16 @@ export const NETWORKS: Record<NetworkType, NetworkConfig> = {
       process.env.NEXT_PUBLIC_FACTORY_ADDRESS,
   },
 };
+
+/**
+ * Networks the app offers. A network without a token factory cannot launch
+ * tokens, so it is hidden rather than offered and left to fail at signing
+ * time. Mainnet appears as soon as NEXT_PUBLIC_FACTORY_ADDRESS_MAINNET is set.
+ */
+export const ENABLED_NETWORKS: NetworkType[] = (
+  ["testnet", "mainnet"] as const
+).filter((n) => Boolean(NETWORKS[n].factoryAddress));
+
+export function isNetworkEnabled(n: NetworkType): boolean {
+  return ENABLED_NETWORKS.includes(n);
+}
