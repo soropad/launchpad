@@ -329,7 +329,7 @@
   "claim": {
     "title": "Reclamar Vesting",
     "description": "Ingresa la dirección de tu contrato de vesting para ver tu calendario y liberar tokens desbloqueados.",
-    "walletGate": "Conecta tu wallet de Freighter para ver tus calendarios de vesting.",
+    "walletGate": "Conecta tu wallet de Varial para ver tus calendarios de vesting.",
     "connectWallet": "Conectar Wallet",
     "contractIdLabel": "ID del Contrato de Vesting",
     "contractIdPlaceholder": "CABC…XYZ (56 caracteres)",
@@ -537,7 +537,7 @@
   "myAccount": {
     "title": "Mi Cuenta",
     "connectTitle": "Conecta Tu Wallet",
-    "connectDescription": "Conecta tu wallet de Freighter para ver tus saldos de tokens personales, calendarios de vesting e historial de transacciones.",
+    "connectDescription": "Conecta tu wallet de Varial para ver tus saldos de tokens personales, calendarios de vesting e historial de transacciones.",
     "connectWallet": "Conectar Wallet",
     "copyWalletAria": "Copiar dirección de wallet",
     "tokenBalances": "Saldos de Tokens",

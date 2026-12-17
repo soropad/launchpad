@@ -4,7 +4,7 @@ import { useContext } from "react";
 import { WalletContext, type WalletContextValue } from "../providers/WalletProvider";
 
 /**
- * Access the Freighter wallet state and actions.
+ * Access the connected wallet state and actions.
  *
  * Must be used inside a `<WalletProvider>`.
  *

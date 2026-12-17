@@ -109,7 +109,7 @@ export const StepAdmin = ({ register, errors, control }: StepProps) => {
                     <div>
                         <div className="text-sm font-medium text-ink">Connected Wallet</div>
                         <p className="text-xs text-muted">
-                            Assign admin rights to the wallet currently connected in Freighter.
+                            Assign admin rights to the wallet currently connected in Varial.
                         </p>
                     </div>
                 </button>

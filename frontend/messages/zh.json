@@ -329,7 +329,7 @@
   "claim": {
     "title": "领取归属",
     "description": "输入您的归属合约地址以查看时间表并释放已解锁的代币。",
-    "walletGate": "连接您的 Freighter 钱包以查看您的归属计划。",
+    "walletGate": "连接您的 Varial 钱包以查看您的归属计划。",
     "connectWallet": "连接钱包",
     "contractIdLabel": "归属合约 ID",
     "contractIdPlaceholder": "CABC…XYZ（56 个字符）",
@@ -537,7 +537,7 @@
   "myAccount": {
     "title": "我的账户",
     "connectTitle": "连接您的钱包",
-    "connectDescription": "连接您的 Freighter 钱包以查看您的个人代币余额、归属计划和交易历史。",
+    "connectDescription": "连接您的 Varial 钱包以查看您的个人代币余额、归属计划和交易历史。",
     "connectWallet": "连接钱包",
     "copyWalletAria": "复制钱包地址",
     "tokenBalances": "代币余额",
