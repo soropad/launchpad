@@ -26,7 +26,11 @@ interface RpcEvent {
 const FALLBACK_LOOKBACK_LEDGERS = 17280; // ~24 hours at ~5s per ledger
 const LOOKBACK_LEDGERS = LEDGERS_PER_DAY; // ~24 hours at ~5s per ledger
 const MAX_RESULTS = 12;
-// Issue #477: Removed MAX_CANDIDATES truncation to support pagination
+// Newest launches hydrated per page. Each one costs several RPC simulations
+// in fetchTokenInfo, so the feed must not hydrate every launch in the event
+// window only to return MAX_RESULTS of them. Pagination is unaffected: the
+// next page's cursor comes from the event stream, not from this list.
+const MAX_CANDIDATES = 20;
 const FACTORY_PAGE_SIZE = 100;
 
 async function safeGetEvents(
@@ -214,10 +218,11 @@ export async function fetchRecentTokens(
       )
     : new Map<string, RpcEvent>();
 
-  // Sort by ledger descending *before* truncating for activity scoring.
-  // Issue #477: Process all candidates (no MAX_CANDIDATES truncation) for pagination support
+  // Sort by ledger descending *before* truncating, so the newest launches
+  // are kept rather than whichever ones the RPC happened to return first.
   const candidates = Array.from(filteredSeen.entries())
-    .sort(([, a], [, b]) => (b.ledger ?? 0) - (a.ledger ?? 0));
+    .sort(([, a], [, b]) => (b.ledger ?? 0) - (a.ledger ?? 0))
+    .slice(0, Math.max(MAX_CANDIDATES, limit));
   if (candidates.length === 0) return { tokens: [], nextCursor: null };
 
   const tokens: RecentToken[] = [];

@@ -195,7 +195,7 @@ describe("fetchRecentTokens — factory registry filter (issue #470)", () => {
 
     const result = await fetchRecentTokens(mockConfig, MOCK_FACTORY_ADDRESS);
 
-    expect(result).toEqual([]);
+    expect(result.tokens).toEqual([]);
     // fetchTokenInfo must never be called for a non-registry contract.
     expect(mockFetchTokenInfo).not.toHaveBeenCalled();
   });
@@ -219,8 +219,8 @@ describe("fetchRecentTokens — factory registry filter (issue #470)", () => {
 
     const result = await fetchRecentTokens(mockConfig, MOCK_FACTORY_ADDRESS);
 
-    expect(result).toHaveLength(1);
-    expect(result[0].contractId).toBe(soropadToken);
+    expect(result.tokens).toHaveLength(1);
+    expect(result.tokens[0].contractId).toBe(soropadToken);
     // The foreign contract must never be hydrated.
     expect(mockFetchTokenInfo).not.toHaveBeenCalledWith(foreignToken, expect.anything());
   });
@@ -233,7 +233,7 @@ describe("fetchRecentTokens — factory registry filter (issue #470)", () => {
     // No factoryAddress passed — the registry cannot be consulted.
     const result = await fetchRecentTokens(mockConfig, "");
 
-    expect(result).toEqual([]);
+    expect(result.tokens).toEqual([]);
     expect(mockFetchTokenInfo).not.toHaveBeenCalled();
   });
 });

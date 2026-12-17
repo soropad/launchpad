@@ -194,12 +194,17 @@ async function fetchEventsFromRpc(
     // the current last ledger.
     let nextCursor: string | null = null;
     if (events.length > 0) {
-      const lastEvent = events[events.length - 1];
+      // normalizeEvent returns ledger: null for malformed events, so advance
+      // from the last event that has one; with none, the cursor cannot move.
+      const lastLedger =
+        [...events].reverse().find((e) => e.ledger != null)?.ledger ?? null;
       
       // Handle limit saturation: if we got a full page, the last ledger
       // might contain more events than were returned. In this case, the
       // cursor is unreliable for advancing.
-      if (events.length === limit) {
+      if (lastLedger === null) {
+        nextCursor = null;
+      } else if (events.length === limit) {
         // Check if all events in the response are from the same ledger
         const firstEventLedger = events[0].ledger;
         const allSameLedger = events.every(e => e.ledger === firstEventLedger);
@@ -214,11 +219,11 @@ async function fetchEventsFromRpc(
           nextCursor = null;
         } else {
           // We have events from multiple ledgers, advance past the last one
-          nextCursor = `ledger-${lastEvent.ledger + 1}`;
+          nextCursor = `ledger-${lastLedger + 1}`;
         }
       } else {
         // Not at limit, safe to advance
-        nextCursor = `ledger-${lastEvent.ledger + 1}`;
+        nextCursor = `ledger-${lastLedger + 1}`;
       }
     }
 
